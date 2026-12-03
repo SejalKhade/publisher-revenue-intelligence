@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: mart_publisher_performance
+    description: >
+      Daily publisher performance with 7/30-day rolling windows, WoW trend,
+      fill-rate health flags, and RPM anomaly status. Powers the Publisher
+      Leaderboard and Health pages in Looker Studio.
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: publisher_id
+        tests: [not_null]
+      - name: revenue
+        tests: [not_null]
+      - name: fill_rate_status
+        tests:
+          - accepted_values:
+              values: ['healthy', 'fill_rate_watch', 'fill_rate_alert']
+
+  - name: mart_channel_attribution
+    description: >
+      Daily channel-level metrics: revenue share, RPM index vs. blended portfolio,
+      fill-rate efficiency, YoY comparisons. Powers the Channel Mix page.
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
+      - name: rpm_benchmark_status
+        tests:
+          - accepted_values:
+              values: ['above_benchmark', 'within_benchmark', 'below_benchmark']
+
+  - name: mart_rpm_trends
+    description: >
+      RPM trend mart with rolling windows, MoM change, z-score anomaly detection,
+      and seasonal RPM index. Powers the RPM Trends and Anomaly Alert pages.
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: publisher_id
+        tests: [not_null]
+      - name: rpm_anomaly_flag
+        tests:
+          - accepted_values:
+              values: ['normal', 'anomaly_moderate', 'anomaly_severe']

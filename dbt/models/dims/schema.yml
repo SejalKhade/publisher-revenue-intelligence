@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_publisher
+    description: "Publisher dimension with tier, vertical, tenure, and tier rank"
+    columns:
+      - name: publisher_id
+        tests: [not_null, unique]
+      - name: tier
+        tests: [not_null]
+      - name: tier_rank
+        tests: [not_null]
+
+  - name: dim_channel
+    description: "Ad channel reference with format metadata and RPM benchmarks"
+    columns:
+      - name: channel
+        tests: [not_null, unique]
+
+  - name: dim_date
+    description: "Date spine 2023-2024 with ad seasonality flags"
+    columns:
+      - name: calendar_date
+        tests: [not_null, unique]
+      - name: ad_season
+        tests:
+          - accepted_values:
+              values: ['peak_holiday', 'pre_holiday', 'q4_ramp', 'summer',
+                       'january_dip', 'standard']

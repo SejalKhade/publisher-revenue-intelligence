@@ -1,0 +1,11 @@
+.env
+*.json
+!dbt/profiles.yml.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+data/sample_data/*.csv

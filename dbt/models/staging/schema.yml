@@ -1,0 +1,60 @@
+version: 2
+
+sources:
+  - name: raw
+    database: your-gcp-project-id
+    schema: publisher_data
+    tables:
+      - name: ad_events
+        description: "Raw daily ad performance: publisher × channel × day"
+        columns:
+          - name: date
+            tests: [not_null]
+          - name: publisher_id
+            tests: [not_null]
+          - name: channel
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['display', 'video', 'native', 'mobile_app']
+          - name: impressions
+            tests: [not_null]
+      - name: publishers
+        description: "Publisher reference dimension"
+        columns:
+          - name: publisher_id
+            tests: [not_null, unique]
+
+models:
+  - name: stg_ad_events
+    description: "Cleaned ad events with derived fill and unfilled-request fields"
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: publisher_id
+        tests: [not_null]
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['display', 'video', 'native', 'mobile_app']
+      - name: impressions
+        tests: [not_null]
+      - name: fill_rate
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
+      - name: revenue
+        tests: [not_null]
+
+  - name: stg_publishers
+    description: "Cleaned publisher reference with consistent tier/vertical casing"
+    columns:
+      - name: publisher_id
+        tests: [not_null, unique]
+      - name: tier
+        tests:
+          - accepted_values:
+              values: ['premium', 'mid_market', 'long_tail', 'mobile_first', 'video_focused']

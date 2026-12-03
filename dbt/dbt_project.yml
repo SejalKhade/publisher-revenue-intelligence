@@ -1,0 +1,28 @@
+name: 'publisher_intelligence'
+version: '1.0.0'
+config-version: 2
+
+profile: 'publisher_intelligence'
+
+model-paths: ["models"]
+seed-paths:  ["seeds"]
+test-paths:  ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  publisher_intelligence:
+    staging:
+      +materialized: view
+      +schema: staging
+    dims:
+      +materialized: table
+      +schema: dims
+    marts:
+      +materialized: table
+      +schema: marts
+      +partition_by:
+        field: event_date
+        data_type: date
+        granularity: day
