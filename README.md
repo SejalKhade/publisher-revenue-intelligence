@@ -25,7 +25,8 @@ End-to-end analytics pipeline and dashboard suite for publisher ad monetization 
 | Campaign experimentation & incrementality | `05_incrementality.sql` — randomized holdout design for publisher email outreach, identical to consumer email pattern |
 | Data pipelines & BI infrastructure | Python generator → BigQuery (partitioned, clustered) → 10 dbt models → Looker Studio |
 | Customer / publisher journey analysis | Publisher segmentation: churn risk, growth action, funnel from ad request → filled impression → revenue |
-| Data modeling & warehousing | Star schema: 3 dims, 3 fact/mart tables, 48 dbt tests, Snowflake-compatible |
+| Data modeling & warehousing | Star schema: 3 dims, 4 fact/mart tables, 48 dbt tests, Snowflake-compatible |
+| Stakeholder communication | FINDINGS.md documents how results translate to partner-facing recommendations for Publisher Development, Partner Managers, and Finance — mapped to audience by role |
 
 ---
 

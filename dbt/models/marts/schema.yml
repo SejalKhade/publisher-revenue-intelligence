@@ -45,3 +45,20 @@ models:
         tests:
           - accepted_values:
               values: ['normal', 'anomaly_moderate', 'anomaly_severe']
+
+  - name: mart_publisher_segmentation
+    description: >
+      Publisher-grain segmentation mart: revenue quartile, 30-day trend, churn risk
+      (HIGH/MEDIUM/LOW), and recommended partner action for Publisher Partner Managers.
+      Closes the pipeline from SQL 03 segmentation logic into a Looker Studio-ready mart.
+    columns:
+      - name: publisher_id
+        tests: [not_null, unique]
+      - name: churn_risk
+        tests:
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'LOW']
+      - name: revenue_quartile
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4]

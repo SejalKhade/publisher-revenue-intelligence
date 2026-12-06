@@ -97,6 +97,21 @@ Connect BigQuery → build the 4-page Publisher Intelligence dashboard.
 
 ---
 
+## Audience Guide — Who Uses Which Page
+
+Different stakeholders need different views. Set up page-level descriptions accordingly:
+
+| Page | Primary audience | Key question it answers |
+|------|-----------------|------------------------|
+| Page 1 — Executive Summary | Finance, VP/Director, weekly business review | How is the portfolio performing vs. last period? |
+| Page 2 — Publisher Health | Publisher Partner Manager | Which of my accounts need a call this week? |
+| Page 3 — Channel Attribution | Publisher Development / Marketing | Which channels should we push publishers toward? |
+| Page 4 — RPM Trends & Anomaly | Data/Analytics, Operations | Is anything breaking or spiking right now? |
+
+Add this note to the report's description field (File → Report settings → Description) so anyone opening the dashboard knows where to start.
+
+---
+
 ## Dashboard URL
 
 After publishing, share the link in your GitHub README as the **Live Demo** link.

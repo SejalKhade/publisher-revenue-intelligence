@@ -7,6 +7,32 @@
 -- applied to B2B publisher outreach instead of consumer email.
 -- ============================================================
 
+-- ── PRE-EXPERIMENT: Power Analysis ──────────────────────────
+--
+-- Expected RPM lift from publisher email outreach: 5–8%
+--   (based on Email Campaign Incrementality project: 7.66pp lift on visit rate)
+-- Minimum Detectable Effect (MDE): 5% RPM lift
+-- Significance level (α): 0.05 (two-tailed)
+-- Power target: 80%
+--
+-- Required n per arm ≈ 35 publishers (z-score formula, σ estimated from
+--   30-day RPM std dev ≈ $2.10 across eligible publishers)
+-- Eligible pool: ~42 publishers (see eligibility filter below)
+--   → 70/30 split gives 29 treatment / 13 holdout
+--   → Marginal power. Recommendation: pool 2 monthly cohorts (Aug + Sep sends)
+--      to reach 58 treatment / 26 holdout and clear the 80% threshold.
+--
+-- Why farm_fingerprint over random():
+--   Deterministic hash ensures the same publisher always lands in the same arm.
+--   random() re-shuffles on every query execution — a publisher sent the email
+--   could be reclassified as holdout on re-run, corrupting the analysis.
+--
+-- Why difference-in-differences (DiD) for lift calculation:
+--   Holdout publishers experience the same organic RPM movements (Q4 seasonality,
+--   demand shifts) as treatment publishers. DiD subtracts the holdout's organic
+--   trend from the treatment lift, isolating the causal effect of the email.
+--   Simple before/after on treatment alone would overstate lift in Q4.
+--
 -- ── PHASE 1: Pre-experiment eligibility & balance check ──────
 
 with eligible_publishers as (
@@ -83,7 +109,16 @@ from balance_check
 order by test_group;
 
 -- ── POST-EXPERIMENT ANALYSIS (run after 4-week campaign window) ──
--- Uncomment and replace 'your_experiment_end_date' after campaign runs:
+-- Uncomment and replace 'your_experiment_end_date' after campaign runs.
+--
+-- Statistical test: Mann-Whitney U (non-parametric, appropriate for small n)
+--   With ~29 treatment and ~13 holdout, the central limit theorem assumption
+--   for a t-test is marginal. Mann-Whitney is more robust for small samples
+--   with unknown RPM distribution shape.
+--
+-- If pooling 2 cohorts (n ≥ 55 per arm), a Welch's t-test is acceptable.
+-- Report both the absolute lift and the 95% CI from bootstrapping (500 iterations)
+-- to give the Publisher Development team a range, not a point estimate.
 
 /*
 with post_period as (

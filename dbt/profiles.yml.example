@@ -1,12 +1,12 @@
-# Copy to ~/.dbt/profiles.yml and fill in your project/dataset values.
 publisher_intelligence:
   target: dev
   outputs:
     dev:
       type: bigquery
-      method: oauth                     # uses your gcloud auth login
-      project: your-gcp-project-id     # replace
+      method: service-account
+      project: your-gcp-project-id        # replace with your GCP project ID
       dataset: publisher_data_dbt
+      keyfile: C:/path/to/your/keyfile.json  # replace with path to service account JSON
       threads: 4
       timeout_seconds: 300
       location: US
