@@ -1,3 +1,5 @@
+{{ config(partition_by=none) }}
+
 -- Publisher Segmentation Mart
 -- Publisher-grain snapshot: revenue quartile, 30-day trend, churn risk, and
 -- recommended partner action. Powers the Publisher Health page in Looker Studio

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    database: your-gcp-project-id
+    database: publisher-intelligence-516921
     schema: publisher_data
     tables:
       - name: ad_events
