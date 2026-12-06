@@ -22,7 +22,3 @@ models:
     marts:
       +materialized: table
       +schema: marts
-      +partition_by:
-        field: event_date
-        data_type: date
-        granularity: day
