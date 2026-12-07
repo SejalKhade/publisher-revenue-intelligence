@@ -2,6 +2,8 @@
 
 **BigQuery · dbt · Looker Studio · Python**
 
+**[Live Dashboard →](https://datastudio.google.com/reporting/216bc45d-1a48-4ae0-9763-1ddb2a894cad)** (Looker Studio · BigQuery live data · 4 pages)
+
 End-to-end analytics pipeline and dashboard suite for publisher ad monetization — modeled on AdSense/Ad Manager metrics. Surfaces RPM trends, fill-rate gaps, channel attribution, and publisher health signals across a 50-publisher, 2-year dataset.
 
 ---
