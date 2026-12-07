@@ -118,6 +118,47 @@ publisher-revenue-intelligence/
     └── SETUP_GUIDE.md            # Step-by-step dashboard build instructions
 ```
 
+
+---
+
+## dbt Model Lineage
+
+```mermaid
+flowchart LR
+    subgraph Sources["📥 Sources (BigQuery)"]
+        A[(ad_events\n146,200 rows)]
+        B[(publishers\n50 rows)]
+    end
+
+    subgraph Staging["🔄 Staging (Views)"]
+        C[stg_ad_events]
+        D[stg_publishers]
+    end
+
+    subgraph Dims["📐 Dimensions (Tables)"]
+        E[dim_publisher]
+        F[dim_channel]
+        G[dim_date]
+    end
+
+    subgraph Marts["📊 Marts (Tables)"]
+        H[mart_publisher_performance\n36.5k rows]
+        I[mart_channel_attribution\n2.9k rows]
+        J[mart_rpm_trends\n146k rows]
+        K[mart_publisher_segmentation\n50 rows]
+    end
+
+    A --> C
+    B --> D
+    C --> E
+    D --> E
+    C --> F
+    C --> G
+    C & E & F & G --> H
+    C & F --> I
+    C & G --> J
+    H --> K
+```
 ---
 
 ## Quick Start
